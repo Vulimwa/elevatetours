@@ -1,0 +1,236 @@
+
+.destinations-page {
+  font-family: Arial, sans-serif;
+  background: #f8fafc;
+}
+
+.destination-hero {
+  position: relative;
+  min-height: 350px;
+  background:
+    linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)),
+    url("https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?w=1600");
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white;
+  padding: 30px;
+}
+
+.destination-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(7, 26, 20, 0.78), rgba(7, 26, 20, 0.24));
+}
+
+.destination-hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 760px;
+}
+
+.destination-hero-content h1 {
+  margin: 16px 0;
+  color: #ffffff;
+  font-family: Georgia, serif;
+  font-size: clamp(38px, 5vw, 58px);
+  line-height: 1.15;
+}
+
+.destination-hero-content h1 span {
+  color: #dfba7d;
+}
+
+.destination-hero-content p {
+  max-width: 600px;
+  margin: 0 auto 24px;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.destination-hero-btn {
+  display: inline-block;
+  padding: 13px 20px;
+  border-radius: 4px;
+  background: #d2a45e;
+  color: #173b35;
+  font-weight: 700;
+}
+
+.destination-section {
+  padding: 60px 8%;
+  text-align: center;
+}
+
+.destination-section h2 {
+  font-size: 32px;
+  color: #173b35;
+}
+
+.section-description {
+  color: #777;
+  margin-bottom: 40px;
+  line-height: 1.7;
+}
+
+.destination-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 30px;
+  max-width: 1100px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.destination-card {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  text-align: left;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+  transition: transform 0.3s ease;
+}
+
+.destination-card:hover {
+  transform: translateY(-7px);
+}
+
+.destination-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+.destination-image {
+  position: relative;
+}
+
+.destination-country {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  padding: 7px 11px;
+  border-radius: 3px;
+  background: #ffffffed;
+  color: #173b35;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.destination-info {
+  padding: 22px;
+}
+
+.destination-info h3 {
+  color: #173b35;
+  font-size: 23px;
+  margin-bottom: 8px;
+}
+
+.country {
+  color: #c18b38;
+  font-weight: bold;
+}
+
+.destination-info .destination-description {
+  line-height: 1.6;
+  color: #666;
+}
+
+.destination-explore-btn {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 14px;
+  border-radius: 5px;
+  background: #173b35;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.destination-explore-btn:hover {
+  background: #c18b38;
+}
+
+.destination-details {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 20px 0;
+}
+
+.destination-details strong {
+  color: #c18b38;
+  font-size: 19px;
+}
+
+.book-button {
+  width: 100%;
+  background: #173b35;
+  color: white;
+  padding: 13px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.book-button:hover {
+  background: #c18b38;
+}
+
+.destination-status {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 250px;
+  padding: 50px 20px;
+  color: #536168;
+  text-align: center;
+}
+
+.destination-status h2 {
+  color: #173b35;
+}
+
+.destination-status p,
+.destination-error {
+  color: #777;
+  line-height: 1.7;
+}
+
+.destination-error {
+  padding: 35px 15px;
+  text-align: center;
+}
+
+.loading {
+  text-align: center;
+  margin-top: 100px;
+}
+
+@media (max-width: 900px) {
+  .destination-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .destination-hero-content h1 {
+    font-size: 36px;
+  }
+
+  .destination-section {
+    padding: 40px 5%;
+  }
+
+  .destination-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

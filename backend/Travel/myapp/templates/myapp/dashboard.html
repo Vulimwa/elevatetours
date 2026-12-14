@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elevate Travel Dashboard</title>
+
+    <style>
+        :root {
+            color-scheme: light;
+            font-family: Arial, sans-serif;
+            color: #23332c;
+            background: #f4f7f5;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            min-width: 320px;
+            margin: 0;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        .dashboard-layout {
+            display: grid;
+            grid-template-columns: 245px minmax(0, 1fr);
+            min-height: 100vh;
+        }
+
+        .dashboard-sidebar {
+            padding: 28px 18px;
+            background: #142b25;
+            color: #ffffff;
+        }
+
+        .sidebar-brand {
+            margin: 0 12px 32px;
+        }
+
+        .sidebar-brand h1 {
+            margin: 0;
+            color: #e3b965;
+            font-size: 23px;
+            letter-spacing: 2px;
+        }
+
+        .sidebar-brand p {
+            margin: 8px 0 0;
+            color: #c0ccc6;
+            font-size: 13px;
+        }
+
+        .sidebar-nav {
+            display: grid;
+            gap: 7px;
+        }
+
+        .sidebar-nav a {
+            padding: 12px;
+            border-radius: 7px;
+            color: #e8efeb;
+            font-size: 14px;
+            text-decoration: none;
+        }
+
+        .sidebar-nav a:hover,
+        .sidebar-nav a[aria-current="page"] {
+            background: #29483d;
+            color: #ffffff;
+        }
+
+        .dashboard-main {
+            min-width: 0;
+            width: 100%;
+            padding: 34px;
+        }
+
+        .page-header,
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .eyebrow {
+            margin: 0 0 8px;
+            color: #9a7335;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .page-header h2,
+        .section-header h2 {
+            margin: 0;
+            color: #1c342a;
+        }
+
+        .page-subtitle {
+            margin: 8px 0 0;
+            color: #718078;
+            font-size: 14px;
+        }
+
+        .button {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 40px;
+            padding: 10px 15px;
+            border: 0;
+            border-radius: 6px;
+            background: #244b38;
+            color: #ffffff;
+            font-size: 13px;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .button:hover {
+            background: #173b2b;
+            color: #ffffff;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 16px;
+            margin-top: 28px;
+        }
+
+        .stat-card,
+        .chart-card,
+        .booking-panel {
+            border: 1px solid #e7ece8;
+            border-radius: 12px;
+            background: #ffffff;
+            box-shadow: 0 4px 18px rgba(28, 52, 42, 0.045);
+        }
+
+        .stat-card {
+            min-width: 0;
+            padding: 20px;
+        }
+
+        .stat-label {
+            margin: 0;
+            color: #68766f;
+            font-size: 13px;
+        }
+
+        .stat-value {
+            margin: 12px 0 0;
+            color: #1c342a;
+            font-size: 30px;
+            font-weight: 700;
+        }
+
+        .stat-pending .stat-value {
+            color: #b47c1e;
+        }
+
+        .stat-confirmed .stat-value {
+            color: #258054;
+        }
+
+        .stat-cancelled .stat-value {
+            color: #b34545;
+        }
+
+        .charts-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+            gap: 18px;
+            margin-top: 22px;
+        }
+
+        .chart-card {
+            min-width: 0;
+            padding: 22px;
+        }
+
+        .chart-card h2 {
+            margin: 0 0 20px;
+            color: #233b30;
+            font-size: 16px;
+        }
+
+        .chart-frame {
+            position: relative;
+            height: 280px;
+        }
+
+        .booking-panel {
+            margin-top: 22px;
+            padding: 24px;
+        }
+
+        .booking-panel .section-header {
+            margin-bottom: 20px;
+        }
+
+        .booking-panel h2 {
+            font-size: 21px;
+        }
+
+        .booking-tools {
+            display: grid;
+            gap: 16px;
+            margin-bottom: 18px;
+        }
+
+        .search-form {
+            display: flex;
+            gap: 10px;
+        }
+
+        .search-form input {
+            flex: 1;
+            min-width: 0;
+            min-height: 42px;
+            padding: 10px 12px;
+            border: 1px solid #dce4de;
+            border-radius: 6px;
+            background: #ffffff;
+            color: #23332c;
+            font: inherit;
+            font-size: 14px;
+        }
+
+        .search-form input:focus,
+        .status-select:focus {
+            outline: 2px solid #b5cbbd;
+            outline-offset: 1px;
+        }
+
+        .filter-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .filter-link {
+            padding: 8px 11px;
+            border: 1px solid #dce4de;
+            border-radius: 20px;
+            color: #4a5b52;
+            font-size: 12px;
+            text-decoration: none;
+        }
+
+        .filter-link:hover,
+        .filter-link.active {
+            border-color: #244b38;
+            background: #244b38;
+            color: #ffffff;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        .booking-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        .booking-table th,
+        .booking-table td {
+            padding: 13px 12px;
+            border-bottom: 1px solid #edf0ed;
+            vertical-align: middle;
+            white-space: nowrap;
+        }
+
+        .booking-table th {
+            background: #f7f9f7;
+            color: #64736a;
+            font-size: 11px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .booking-table td {
+            color: #35473d;
+            font-size: 13px;
+        }
+
+        .status-select {
+            min-width: 125px;
+            padding: 8px 9px;
+            border: 1px solid #dce4de;
+            border-radius: 5px;
+            background: #ffffff;
+            color: #35473d;
+            font: inherit;
+            font-size: 12px;
+        }
+
+        .empty-row {
+            padding: 28px 12px !important;
+            color: #718078 !important;
+            text-align: center;
+        }
+
+        @media (max-width: 1050px) {
+            .dashboard-layout {
+                grid-template-columns: 210px minmax(0, 1fr);
+            }
+
+            .dashboard-main {
+                padding: 25px;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 760px) {
+            .dashboard-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .dashboard-sidebar {
+                min-height: auto;
+                padding: 18px;
+            }
+
+            .sidebar-brand {
+                margin: 0 0 16px;
+            }
+
+            .sidebar-nav {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+
+            .sidebar-nav a {
+                text-align: center;
+            }
+
+            .charts-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .dashboard-main {
+                padding: 20px 14px;
+            }
+
+            .page-header,
+            .section-header {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .stats-grid {
+                gap: 10px;
+            }
+
+            .stat-card {
+                padding: 15px;
+            }
+
+            .stat-value {
+                font-size: 25px;
+            }
+
+            .sidebar-nav {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar-nav a {
+                text-align: left;
+            }
+
+            .chart-card,
+            .booking-panel {
+                padding: 17px;
+            }
+
+            .chart-frame {
+                height: 250px;
+            }
+
+            .search-form {
+                align-items: stretch;
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="dashboard-layout">
+        <aside class="dashboard-sidebar">
+            <div class="sidebar-brand">
+                <h1>Elevate</h1>
+                <p>Travel Management</p>
+            </div>
+
+            <nav class="sidebar-nav" aria-label="Dashboard navigation">
+                <a href="{% url 'booking-dashboard' %}" aria-current="page">Dashboard</a>
+                <a href="#bookings">Bookings</a>
+                <a href="/admin/">Admin Panel</a>
+            </nav>
+        </aside>
+
+        <main class="dashboard-main">
+            <header class="page-header">
+                <div>
+                    <p class="eyebrow">Dashboard</p>
+                    <h2>Booking overview</h2>
+                    <p class="page-subtitle">Monitor and manage your travel bookings.</p>
+                </div>
+                <a href="{% url 'export-bookings' %}" class="button">Export bookings</a>
+            </header>
+
+            <section class="stats-grid" aria-label="Booking totals">
+                <article class="stat-card">
+                    <p class="stat-label">Total bookings</p>
+                    <p class="stat-value">{{ total_bookings }}</p>
+                </article>
+                <article class="stat-card stat-pending">
+                    <p class="stat-label">Pending</p>
+                    <p class="stat-value">{{ pending_bookings }}</p>
+                </article>
+                <article class="stat-card stat-confirmed">
+                    <p class="stat-label">Confirmed</p>
+                    <p class="stat-value">{{ confirmed_bookings }}</p>
+                </article>
+                <article class="stat-card stat-cancelled">
+                    <p class="stat-label">Cancelled</p>
+                    <p class="stat-value">{{ cancelled_bookings }}</p>
+                </article>
+            </section>
+
+            <section class="charts-grid" aria-label="Booking charts">
+                <article class="chart-card">
+                    <h2>Booking status</h2>
+                    <div class="chart-frame">
+                        <canvas id="statusChart"></canvas>
+                    </div>
+                </article>
+                <article class="chart-card">
+                    <h2>Popular destinations</h2>
+                    <div class="chart-frame">
+                        <canvas id="destinationChart"></canvas>
+                    </div>
+                </article>
+            </section>
+
+            <section class="booking-panel" id="bookings">
+                <header class="section-header">
+                    <div>
+                        <p class="eyebrow">Manage reservations</p>
+                        <h2>Recent bookings</h2>
+                    </div>
+                </header>
+
+                <div class="booking-tools">
+                    <form method="GET" action="" class="search-form" role="search">
+                        {% if status_filter %}
+                        <input type="hidden" name="status" value="{{ status_filter }}">
+                        {% endif %}
+                        <input
+                            type="search"
+                            name="q"
+                            aria-label="Search bookings"
+                            placeholder="Search customer, email or destination..."
+                            value="{{ search_query }}"
+                        >
+                        <button type="submit" class="button">Search</button>
+                    </form>
+
+                    <nav class="filter-list" aria-label="Filter bookings by status">
+                        <a class="filter-link{% if not status_filter %} active{% endif %}"
+                           href="?status=&amp;q={{ search_query|urlencode }}">All bookings</a>
+                        <a class="filter-link{% if status_filter == 'Pending' %} active{% endif %}"
+                           href="?status=Pending&amp;q={{ search_query|urlencode }}">Pending</a>
+                        <a class="filter-link{% if status_filter == 'Confirmed' %} active{% endif %}"
+                           href="?status=Confirmed&amp;q={{ search_query|urlencode }}">Confirmed</a>
+                        <a class="filter-link{% if status_filter == 'Cancelled' %} active{% endif %}"
+                           href="?status=Cancelled&amp;q={{ search_query|urlencode }}">Cancelled</a>
+                    </nav>
+                </div>
+
+                <div class="table-container">
+                    <table class="booking-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Customer</th>
+                                <th scope="col">Email</th>
+                                <th scope="col">Destination</th>
+                                <th scope="col">Travel date</th>
+                                <th scope="col">Travellers</th>
+                                <th scope="col">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for booking in bookings %}
+                            <tr>
+                                <td>{{ booking.customer_name }}</td>
+                                <td>{{ booking.email }}</td>
+                                <td>{{ booking.destination }}</td>
+                                <td>{{ booking.travel_date }}</td>
+                                <td>{{ booking.travellers }}</td>
+                                <td>
+                                    <form method="POST" action="{% url 'update-booking-status' booking.id %}">
+                                        {% csrf_token %}
+                                        <select
+                                            name="status"
+                                            class="status-select"
+                                            aria-label="Status for {{ booking.customer_name }}"
+                                            onchange="this.form.submit()"
+                                        >
+                                            <option value="Pending"{% if booking.status == 'Pending' %} selected{% endif %}>Pending</option>
+                                            <option value="Confirmed"{% if booking.status == 'Confirmed' %} selected{% endif %}>Confirmed</option>
+                                            <option value="Cancelled"{% if booking.status == 'Cancelled' %} selected{% endif %}>Cancelled</option>
+                                        </select>
+                                    </form>
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="6" class="empty-row">No bookings match your filters.</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    {{ status_stats|json_script:"status-data" }}
+    {{ destination_stats|json_script:"destination-data" }}
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        const statusData = JSON.parse(
+            document.getElementById("status-data").textContent
+        );
+        const destinationData = JSON.parse(
+            document.getElementById("destination-data").textContent
+        );
+
+        new Chart(document.getElementById("statusChart"), {
+            type: "doughnut",
+            data: {
+                labels: statusData.map((item) => item.status),
+                datasets: [{
+                    data: statusData.map((item) => item.total),
+                    backgroundColor: ["#d9aa55", "#258054", "#b34545"],
+                }],
+            },
+            options: {
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: "bottom" },
+                },
+            },
+        });
+
+        new Chart(document.getElementById("destinationChart"), {
+            type: "bar",
+            data: {
+                labels: destinationData.map((item) => item.destination),
+                datasets: [{
+                    label: "Bookings",
+                    data: destinationData.map((item) => item.total),
+                    backgroundColor: "#375a4b",
+                    borderRadius: 5,
+                }],
+            },
+            options: {
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: { precision: 0 },
+                    },
+                },
+            },
+        });
+    </script>
+</body>
+</html>

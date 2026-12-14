@@ -1,0 +1,149 @@
+
+.about-page {
+  font-family: Arial, sans-serif;
+  color: #333;
+  background: #fff;
+}
+
+.about-hero {
+  background: linear-gradient(rgba(0,0,0,.5), rgba(0,0,0,.5)),
+    url("https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?w=1600");
+  background-size: cover;
+  background-position: center;
+  min-height: 320px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: white;
+  padding: 30px;
+}
+
+.about-hero h1 {
+  font-size: 42px;
+}
+
+.about-hero p {
+  font-size: 18px;
+}
+
+.about-intro {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+  align-items: center;
+  padding: 80px 8%;
+}
+
+.about-image img {
+  width: 100%;
+  height: 380px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.about-label {
+  color: #c18b38;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.about-text h2 {
+  color: #173b35;
+  font-size: 32px;
+}
+
+.about-text p {
+  line-height: 1.8;
+  color: #666;
+}
+
+.about-button {
+  display: inline-block;
+  background: #173b35;
+  color: white;
+  padding: 13px 24px;
+  text-decoration: none;
+  border-radius: 5px;
+  margin-top: 15px;
+}
+
+.about-button:hover {
+  background: #c18b38;
+}
+
+.mission-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+  padding: 50px 8%;
+  background: #f7f8f5;
+}
+
+.mission-card {
+  background: white;
+  padding: 35px;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0,0,0,.05);
+}
+
+.mission-card h2,
+.why-section h2 {
+  color: #173b35;
+}
+
+.mission-card p,
+.why-grid p {
+  line-height: 1.7;
+  color: #666;
+}
+
+.why-section {
+  padding: 70px 8%;
+  text-align: center;
+}
+
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  margin-top: 35px;
+}
+
+.why-grid div {
+  padding: 25px;
+  background: #f7f8f5;
+  border-radius: 10px;
+}
+
+.why-grid h3 {
+  color: #173b35;
+}
+
+.about-cta {
+  background: #173b35;
+  color: white;
+  padding: 65px 20px;
+  text-align: center;
+}
+
+.about-cta .about-button {
+  background: #c18b38;
+  color: #173b35;
+}
+
+@media (max-width: 768px) {
+  .about-intro,
+  .mission-section,
+  .why-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-hero h1 {
+    font-size: 30px;
+  }
+
+  .about-intro {
+    padding: 45px 6%;
+  }
+}

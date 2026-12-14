@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+venv/
+env/
+
+# Django
+db.sqlite3
+.env
+
+# React
+node_modules/
+dist/
+build/
+
+# Environment files
+.env.local
+.env.development.local
+.env.production.local
+
+# Editor
+.vscode/
+.env
+
+# Python virtual environments
+backend/tours/
+backend/new/
+backend/venv/
+venv/
+
+# Secrets
+.env
+.env.*
+**/.env
+**/.env.*
+
+# Python virtual environment
+backend/Travel/Travel/tours/
+
+# Local copies and generated Python environments
+/OneDrive/
+**/pyvenv.cfg
+.venv/
